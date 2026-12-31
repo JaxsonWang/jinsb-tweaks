@@ -115,7 +115,6 @@ def main() -> None:
         json.dumps(repository, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
     print(f'{OUT / "repo.json"}: {len(packages)} tweak(s)')
 
 

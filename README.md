@@ -1,22 +1,12 @@
 # jinsb-tweaks
 
-适用于 [jinsb](https://github.com/34306/jinsb) 的插件源，按 App 分目录维护，不限微信；当前已收录微信防撤回，后续可在 `tweaks/` 下加入其他 App 的插件
+适用于 [jinsb](https://github.com/34306/jinsb) 的 JavaScript 插件源，按 App 分目录维护
 
-## 添加源
+仓库不绑定某个 App，可以收录微信、其他 App 以及 SpringBoard 的插件。当前收录微信防撤回作为第一个插件，后续按同一结构继续添加即可
 
-在 jinsb 的 Sources 页面添加：
+## 当前插件
 
-```
-https://history.iiong.com/jinsb-tweaks/
-```
-
-GitHub Pages 原始地址 `https://jaxsonwang.github.io/jinsb-tweaks/` 会跳转到上面的自定义域名，两个地址都可以添加
-
-GitHub 仓库：[JaxsonWang/jinsb-tweaks](https://github.com/JaxsonWang/jinsb-tweaks)
-
-## 已收录插件
-
-| 插件 | App | 版本 | 说明 |
+| 插件 | 目标 | 版本 | 说明 |
 | --- | --- | --- | --- |
 | 微信防撤回 | 微信 `com.tencent.xin` | 1.0 | 对方撤回消息时保留原消息，不显示撤回气泡和撤回提示 |
 
@@ -35,8 +25,8 @@ GitHub 仓库：[JaxsonWang/jinsb-tweaks](https://github.com/JaxsonWang/jinsb-tw
 
 安装：
 
-1. 在 Sources 页面添加源地址并安装“微信防撤回”
-2. 确认插件开关已打开
+1. 在 Sources 页面添加部署后的插件源目录地址
+2. 安装“微信防撤回”，确认插件开关已打开
 3. 在 Apps 标签页选择“微信”并点按注入
 4. 保持 jinsb 在后台，打开微信测试
 
@@ -44,25 +34,26 @@ GitHub 仓库：[JaxsonWang/jinsb-tweaks](https://github.com/JaxsonWang/jinsb-tw
 
 当前版本不显示 Toast 或横幅提示，只在 jinsb 日志中记录 `[防撤回] ... -> 吞掉(原消息保留)`
 
-## 新增其他 App 插件
+## 新增插件
 
 1. 在 `tweaks/<PluginName>/` 放入 `package.json`、`tweak.js`，可选 `icon.png`
 2. App 插件在 `package.json` 里填写 `"app": "<bundle id>"`，插件 `id` 使用全局唯一值
 3. 运行 `python3 tools/build_source.py` 重新生成 `public/`
-4. 提交并推送到 `main`，GitHub Actions 会自动部署到 GitHub Pages
+4. 将 `public/` 部署到任意 HTTPS 静态服务，在 jinsb 的 Sources 页面填写该目录地址
 
 字段和 JS API 见 jinsb 的 [source_template/README.md](https://github.com/34306/jinsb/blob/main/source_template/README.md)
 
-## 仓库结构
+## 目录结构
 
-```
+```text
 source.json                            jinsb 源信息
-tweaks/<Plugin>/package.json           插件元数据、App 和设置项
+tweaks/<Plugin>/package.json           插件元数据、目标 App 和设置项
 tweaks/<Plugin>/tweak.js               插件脚本
-public/                                GitHub Pages 提供的 jinsb 源目录
+public/                                构建后可直接部署的 jinsb 源目录
 tools/build_source.py                  从 tweaks/ 生成 public/
-.github/workflows/pages.yml            推送后自动构建并部署 Pages
 ```
+
+插件源目录不绑定托管平台，将构建后的 `public/` 放到任意 HTTPS 静态服务即可
 
 ## 本地构建
 
@@ -70,4 +61,4 @@ tools/build_source.py                  从 tweaks/ 生成 public/
 python3 tools/build_source.py
 ```
 
-生成的 `public/` 就是 jinsb 源目录，可直接部署到任意 HTTPS 静态服务器
+生成的 `public/` 包含 `repo.json`、插件 JSON、图标和脚本，可直接部署到任意 HTTPS 静态服务器
