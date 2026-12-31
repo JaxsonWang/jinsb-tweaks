@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/JaxsonWang/jinsb-tweaks/refs/heads/main/public
 
 | 插件 | 目标 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 微信防撤回 | 微信 `com.tencent.xin` | 1.0.1 | 对方撤回消息时保留原消息，不显示撤回气泡和撤回提示 |
+| 微信防撤回 | 微信 `com.tencent.xin` | 1.1.0 | 对方撤回消息时保留原消息，并在聊天流中插入居中灰色系统提示（可在设置中开关） |
 
 ## 微信防撤回
 
@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/JaxsonWang/jinsb-tweaks/refs/heads/main/public
 
 - iPhone 16 Pro Max（A18 Pro）
 - iOS 27.0.1（24A446）
-- jinsb 2.0.2
+- jinsb 2.0.2+
 - 微信 App Store 版 8.0.81.35
 
 需要 jinsb 2.0.2 或更高版本；jinsb 2.0.1 在 A15–A18 设备上无法向微信注入，见上游 [issue #66](https://github.com/34306/jinsb/issues/66)
@@ -40,7 +40,12 @@ https://raw.githubusercontent.com/JaxsonWang/jinsb-tweaks/refs/heads/main/public
 
 注入只在当前微信进程内有效，微信被关闭或杀掉后需要重新注入
 
-当前版本不显示 Toast 或横幅提示，只在 jinsb 日志中记录 `[防撤回] ... -> 吞掉(原消息保留)`
+功能与设置：
+
+- 对方撤回消息时保留原消息，默认在聊天流中插入原生居中灰色提示（如 `"昵称" 阻止了一条撤回消息`），不弹系统通知、不增加未读红点
+- 可在插件设置中关闭「聊天中显示防撤回提示」，切换为静默保留原消息
+- 可在插件设置中开启「自己撤回也保留」（默认关闭，自己撤回照常执行）
+- 每次命中都会在 jinsb 日志中写入 `[防撤回]` 诊断记录
 
 ## 新增插件
 

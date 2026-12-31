@@ -1,13 +1,14 @@
 {
   "id": "com.jaxson.wx.antirecall",
   "name": "微信防撤回",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "Jaxson",
   "section": "微信",
   "app": "com.tencent.xin",
-  "description": "对方撤回消息时吞掉撤回处理：原消息保留，不显示灰色撤回气泡和撤回提示",
+  "description": "对方撤回消息时保留原消息，并在聊天流中插入灰色系统提示，可在设置中开关提示",
   "prefs": [
+    { "key": "showBlockedTip", "title": "聊天中显示防撤回提示", "kind": "switch", "default": true },
     { "key": "keepOwn", "title": "自己撤回也保留", "kind": "switch", "default": false },
-    { "kind": "note", "title": "注入后生效，杀掉微信重开需重新注入。每次撤回都会写一条日志，可用 cmd 的 apphooks 查看命中情况。" }
+    { "kind": "note", "title": "注入后生效，杀掉微信重开需重新注入。关闭提示后仍会保留原消息；可在 jinsb 日志中查看命中详情。" }
   ]
 }
