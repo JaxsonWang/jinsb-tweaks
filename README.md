@@ -2,7 +2,15 @@
 
 适用于 [jinsb](https://github.com/34306/jinsb) 的 JavaScript 插件源，按 App 分目录维护
 
-仓库不绑定某个 App，可以收录微信、其他 App 以及 SpringBoard 的插件。当前收录微信防撤回作为第一个插件，后续按同一结构继续添加即可
+## 添加插件源
+
+在 jinsb 的「源」页面点「+」，粘贴以下地址
+
+```text
+https://raw.githubusercontent.com/JaxsonWang/jinsb-tweaks/refs/heads/main/public/repo.json
+```
+
+确认「Jaxson Tweaks」加载成功后，如果之前添加过旧源，可以左滑移除旧源，已安装的插件会保留
 
 ## 当前插件
 
@@ -25,7 +33,7 @@
 
 安装：
 
-1. 在 Sources 页面添加部署后的插件源目录地址
+1. 在「源」页面打开「Jaxson Tweaks」
 2. 安装“微信防撤回”，确认插件开关已打开
 3. 在 Apps 标签页选择“微信”并点按注入
 4. 保持 jinsb 在后台，打开微信测试
@@ -39,7 +47,7 @@
 1. 在 `tweaks/<PluginName>/` 放入 `package.json`、`tweak.js`，可选 `icon.png`
 2. App 插件在 `package.json` 里填写 `"app": "<bundle id>"`，插件 `id` 使用全局唯一值
 3. 运行 `python3 tools/build_source.py` 重新生成 `public/`
-4. 将 `public/` 部署到任意 HTTPS 静态服务，在 jinsb 的 Sources 页面填写该目录地址
+4. 将插件源码和生成的 `public/` 一起提交并推送到 `main` 分支，GitHub Raw 会直接提供这些文件
 
 字段和 JS API 见 jinsb 的 [source_template/README.md](https://github.com/34306/jinsb/blob/main/source_template/README.md)
 
@@ -53,12 +61,10 @@ public/                                构建后可直接部署的 jinsb 源目�
 tools/build_source.py                  从 tweaks/ 生成 public/
 ```
 
-插件源目录不绑定托管平台，将构建后的 `public/` 放到任意 HTTPS 静态服务即可
-
 ## 本地构建
 
 ```bash
 python3 tools/build_source.py
 ```
 
-生成的 `public/` 包含 `repo.json`、插件 JSON、图标和脚本，可直接部署到任意 HTTPS 静态服务器
+生成的 `public/` 包含 `repo.json`、内嵌脚本的插件 JSON 和图标
