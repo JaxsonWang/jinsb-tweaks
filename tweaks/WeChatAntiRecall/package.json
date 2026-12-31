@@ -1,7 +1,7 @@
 {
   "id": "com.jaxson.wx.antirecall",
   "name": "微信防撤回",
-  "version": "1.0",
+  "version": "1.0.1",
   "author": "Jaxson",
   "section": "微信",
   "app": "com.tencent.xin",

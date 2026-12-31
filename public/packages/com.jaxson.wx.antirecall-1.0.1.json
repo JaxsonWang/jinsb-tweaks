@@ -1,7 +1,7 @@
 {
  "id": "com.jaxson.wx.antirecall",
  "name": "微信防撤回",
- "version": "1.0",
+ "version": "1.0.1",
  "author": "Jaxson",
  "description": "对方撤回消息时吞掉撤回处理：原消息保留，不显示灰色撤回气泡和撤回提示",
  "section": "微信",

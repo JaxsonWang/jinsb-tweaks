@@ -5,13 +5,13 @@
   {
    "id": "com.jaxson.wx.antirecall",
    "name": "微信防撤回",
-   "version": "1.0",
+   "version": "1.0.1",
    "author": "Jaxson",
    "description": "对方撤回消息时吞掉撤回处理：原消息保留，不显示灰色撤回气泡和撤回提示",
    "section": "微信",
    "app": "com.tencent.xin",
-   "file": "packages/com.jaxson.wx.antirecall-1.0.json",
-   "sha256": "59ab7b5b2648eba36cbbe59fd12e1d80f8927871458b0ac73bb54488cb6ceed7",
+   "file": "packages/com.jaxson.wx.antirecall-1.0.1.json",
+   "sha256": "114b9c5dadc54bdae6e2acd418018847ddf0f9005e1991baeaf863f6f6dde1b9",
    "icon": "icons/com.jaxson.wx.antirecall.png"
   }
  ],
